@@ -10,6 +10,7 @@
 
 | 你遇到的情况 | 建议先看 |
 |---|---|
+| 想先画出成品，再反推纸从哪里来、折线落在哪里 | [神谷的成品优先思路](methods/finished-form.md) · [五裂红叶与双色横画](references/finished-form-examples.md) |
 | 看得懂成品，却不知道斜折从哪里来 | [读参考图](methods/read-crease-pattern.md) · [七段转向](methods/seven-crease-junction.md) |
 | 想折汉字、数字或符号，一个色块要靠多片纸拼出 | [目标色区](methods/target-mask.md) · [纸边与折返](methods/boundary-route.md) |
 | 两块面都摆好了，藏在背后的纸该怎么接 | [面配置和反射路径](methods/face-layout.md) · [同一张 CP 的两种顶色](references/strip-order.md) |
@@ -28,8 +29,10 @@
 
 | 想验证的判断 | 命令 | 核对结果 |
 |---|---|---|
+| 一片枫叶的五个叶裂该怎样错开 | `python -B scripts/finished_form.py --side 150` | 斜片内端上移 9.10 mm，右横片再向右、向上各移 4.55 mm。这里量的是成品位置 |
 | 8×8 棋盘能否把内色界长度直接当作 EU 的分子 | `python -B scripts/boundary_route.py --checker 8 --side 28` | 内界 112，每色含外框的闭路 128，EU 均为 8/7 |
 | 为什么整格统计会漏掉一段色界 | `python -B scripts/edge_usage.py` | 7373 有 √2−1 格完全没有纸边投影 |
+| 已给外框与四边留白，怎样反求折线 | `python -B scripts/finished_form.py --frame 7 5 1 1 2 2` | 展开得到 9×9 方纸，先折上下，再整叠翻左右 |
 | 两端的落点都对，纸面也对吗 | `python -B scripts/face_layout.py` | 单折可以对准两端，但会翻面 |
 | 同样山谷能否显出两种顶色 | `python -B scripts/strip_order.py MMV` | 从上往下有 ADCB、DCAB 两解 |
 | 12 格方纸上的四个方扭怎样避免超框 | `python -B scripts/twist_junction.py 9/8 9/16` | 居中后边长 15/2，覆盖 225/4 格²。加 `--cp` 可输出折痕 |
