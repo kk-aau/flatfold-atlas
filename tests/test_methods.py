@@ -14,8 +14,10 @@ class MethodBook(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name) / "flat-origami-design"
-        for name in ("methods", "references", "scripts"):
-            shutil.copytree(SOURCE / name, self.root / name)
+        # Method cards can link directly to the tests that reproduce an example.
+        for name in ("methods", "references", "scripts", "tests"):
+            shutil.copytree(SOURCE / name, self.root / name,
+                            ignore=shutil.ignore_patterns("__pycache__"))
         for name in ("README.md", "SKILL.md"):
             shutil.copyfile(SOURCE / name, self.root / name)
         self.index = self.root / "references" / "catalog.md"
@@ -84,3 +86,7 @@ class MethodBook(unittest.TestCase):
         row = next(s for s in self.index.read_text(encoding="utf-8").splitlines()
                    if "test-route.md" in s)
         self.assertIn("| r2 |", row)
+
+
+if __name__ == "__main__":
+    unittest.main()

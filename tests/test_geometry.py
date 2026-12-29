@@ -60,3 +60,7 @@ class DesignExamples(unittest.TestCase):
             self.assertEqual(combinations(pair), set(product((0, 1), repeat=2)))
         self.assertEqual(len(combinations([(0, 0), (1, 1)])), 2)
         self.assertLess(len(combinations([(0, 0), (1, 0), (2, 0)])), 8)
+
+
+if __name__ == "__main__":
+    unittest.main()

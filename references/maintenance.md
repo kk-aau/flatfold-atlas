@@ -41,10 +41,11 @@ python -B $methods new edge-reroute --title '边界折返改道' --stage '优化
 $methods = 'scripts/methods.py'
 python -B $methods index
 python -B $methods check
+python -B -m unittest discover -s tests
 ```
 
 `index` 从条目重建[方法目录](catalog.md)，`check` 只读检查标题、状态、章节、连续修订、目录一致性及技能内链接。位于工坊源码树内时也检查工程路径。独立仓库可以用 `python -B scripts/methods.py check --project <工坊迁移版根目录>` 另行核对工程文件。多条方法并行维护时各改一份原文，合并后统一重建目录。
 
-方法是否正确仍由几何推导、适用的[工坊测试](workbench.md)或试折记录决定。新建、修订后用一条真实提问核对选法，一条近似但不适用的提问核对边界。改动主入口或调用描述时另跑 `skill-creator` 提供的 `quick_validate.py`。
+可由标准库独立复现的例子，附输入、调用命令和对应测试。若原图、求解器或实纸记录另有来源，标明脚本实际检查的部分。方法是否正确仍由几何推导、适用的[工坊测试](workbench.md)或试折记录决定。新建、修订后用一条真实提问核对选法，一条近似但不适用的提问核对边界。改动主入口或调用描述时另跑 `skill-creator` 提供的 `quick_validate.py`。
 
 只有共享原则、路由或适用范围发生变化才需要修改主入口。只有新增一种验收方式或工具接口时才扩充工程索引。项目的技能发现入口指向同一份原文。

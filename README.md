@@ -12,9 +12,31 @@
 |---|---|
 | 看得懂成品，却不知道斜折从哪里来 | [读参考图](methods/read-crease-pattern.md) · [七段转向](methods/seven-crease-junction.md) |
 | 想折汉字、数字或符号，一个色块要靠多片纸拼出 | [目标色区](methods/target-mask.md) · [纸边与折返](methods/boundary-route.md) |
+| 两块面都摆好了，藏在背后的纸该怎么接 | [面配置和反射路径](methods/face-layout.md) · [同一张 CP 的两种顶色](references/strip-order.md) |
+| 要拼接镶嵌纹样，或想把两个扭心藏到背面 | [异形接缝](methods/module-interface.md) · [方扭和褶宽](methods/twist-junction.md) · [三角孔检查](methods/boundary-distance.md) |
+| 有多少双色分界真的露出了原纸边 | [逐段查材料来源](methods/edge-usage.md) · [棋盘和数字](references/edge-usage-examples.md) |
+| 两种颜色都要描很长的轮廓，原纸周长似乎不够 | [EU 大于 1 的四角构造](methods/edge-shortcut.md) · [窄边的代价](references/eu-petals.md) |
+| 从系列作品学习角标、斑点与嵌套翻色 | [预留翻色层](methods/color-reserve.md) · [26 件作品对照](references/duo-color-works.md) |
 | 有一处过厚，想改折法并保住其他笔画 | [追踪厚区](methods/thickness.md) · [局部替换](methods/local-slant.md) · [横纵插带](methods/strip-graft.md) |
-| 要判断斜线是不是 22.5° | [内部转向](methods/inner-bisector.md) · [纸角反折](methods/corner-bisector.md) |
+| 有分支草图，想从 ExplOri 选一个好改的 22.5° 基形 | [相近基形](methods/branch-retrieval.md) · [四分支山谷与层序](methods/branch-order.md) |
+| 要判断斜线是不是 22.5° | [内部转向](methods/inner-bisector.md) · [纸角反折](methods/corner-bisector.md) · [纸边折扇](methods/edge-fan.md) |
 | 一格能翻，整块棋盘能否独立翻色 | [独立翻片](methods/independent-pixels.md) · [显色与层序](methods/flat-verification.md) |
+
+### 可直接复算的设计问题
+
+下载仓库后，在根目录用 Python 3.10 或更高版本运行。下列脚本只用标准库，不下载数据。
+
+| 想验证的判断 | 命令 | 核对结果 |
+|---|---|---|
+| 8×8 棋盘能否把内色界长度直接当作 EU 的分子 | `python -B scripts/boundary_route.py --checker 8 --side 28` | 内界 112，每色含外框的闭路 128，EU 均为 8/7 |
+| 为什么整格统计会漏掉一段色界 | `python -B scripts/edge_usage.py` | 7373 有 √2−1 格完全没有纸边投影 |
+| 两端的落点都对，纸面也对吗 | `python -B scripts/face_layout.py` | 单折可以对准两端，但会翻面 |
+| 同样山谷能否显出两种顶色 | `python -B scripts/strip_order.py MMV` | 从上往下有 ADCB、DCAB 两解 |
+| 12 格方纸上的四个方扭怎样避免超框 | `python -B scripts/twist_junction.py 9/8 9/16` | 居中后边长 15/2，覆盖 225/4 格²。加 `--cp` 可输出折痕 |
+| 正方外框和扭心露出能否同时满足 | `python -B scripts/twist_order.py 23/20 23/40 --stacks` | 正面 6、18，背面 8、16。每心完整显出 529/200 格² |
+| 三角孔的三边都从 12 缩到 8 就够吗 | `python -B scripts/boundary_distance.py` | 一例有 1 对点的距离平方从 39 增至 43，须重排 |
+
+想直接观察折棱如何替代纸边，可在本地浏览器打开[四角联动演示](references/edge-motion.html)。单个脚本的核验范围写在对应方法中。书中案例、给定工坊版本的整纸结果和另求的棋盘层序是研究记录，复算这些原件要另备相应输入或工具。
 
 ### 例子 · 怎样选 2027 的等分
 
@@ -22,11 +44,11 @@
 
 | 每边等分 | 平均层数 | 最厚处 | 打线方法 |
 |---|---:|---:|---|
-| 20 | 5.33 | 14 层 | 五等分后连续对折两次 |
+| 20 | 5.33 | 12 层 | 五等分后连续对折两次 |
 | 21 | 5.88 | 12 层 | 三等分后逐份七等分 |
 | 22 | 6.45 | 12 层 | 十一等分后逐份对折 |
 
-三组数据来自折纸工坊的静态平折复核，详见[验证入口与局限](references/workbench.md)。21 等分局部更薄，平均层数却比 20 等分高。实际纸厚、折叠步骤和实纸手感需要另验。
+三组数据对应折纸工坊 0.13.53-tauri.135 的静态平折复核，详见[验证入口与局限](references/workbench.md)。早一版的 20 等分为 14 层。新布局降到 12 层，同峰时 20 等分平均更薄。实际纸厚、折叠步骤和实纸手感需要另验。
 
 ## 在一个项目里使用
 
@@ -40,7 +62,7 @@ git clone https://github.com/kk-aau/flatfold-atlas.git .agents/skills/flat-origa
 
 > 用 $flat-origami-design 分析这张双面异色的数字 CP。保留正方纸，标出最厚区来自哪里，再判断能否靠局部转向减层。
 
-本仓库提供方法、维护工具和验证案例。折纸工坊的生成器、布局数据和用户工程由各自项目管理。没有工坊源码也可以查阅方法、运行目录校验和独立测试。调用技能不会自动安装应用、改写工程或推送到 GitHub。
+本仓库提供方法、维护工具和验证案例。引用的原作及其作者保有各自的署名和使用条件。读图结论、独立构造和试验数据按条目标明来源。折纸工坊的生成器、布局数据和用户工程由各自项目管理。没有工坊源码也可以查阅方法、运行目录校验和独立测试。调用技能不会自动安装应用、改写工程或推送到 GitHub。
 
 ## 维护与复核
 

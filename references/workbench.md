@@ -31,6 +31,10 @@ node --import tsx --test tests/app/pixelBoard.test.ts
 
 数字复核脚本省略数字会遍历全库，输出是核验数据，不能替代导出工程。需要生成实际文件时，沿用现有生成器和导出入口。保存后读回，核对原坐标、山谷、指定层序和观看方向。测试返回非零退出码要查看错误原因，不能把未完成的结果报告为通过。
 
+## 22.5° 与同接口对照
+
+在技能目录运行 `python -B scripts/branch_order.py` 枚举两个相近基形的整纸层序，运行 `python -B scripts/edge_fan.py` 校验两个三角片的局部接口。两者只用标准库。工坊中的 `src/app/numberObliqueRadical.ts` 以 (c+d√2)/2 保留精确点。若投影交点次序随绘图数值改变，应更换候选或独立精算，不能任意合并细区。新几何可用 `src/app/numberObliqueNet.ts` 与 `src/app/numberOblique.ts` 生成，重开时依据 `src/app/numberOrigamiWorkspace.ts` 核对。技能练习里的试验工程不自动写入软件生成库。
+
 ## 常见误判
 
 - 2027 的整格七段结构与 0284 的角平分线模板有不同的材料接口，单靠角度接近不能互换。

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纸边捷径 · 四角折叠演示</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:#193c40;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:auto;padding:clamp(16px,4vw,48px)}
+header,.row,nav,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #bccbc5;padding-bottom:20px}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,35px);line-height:1.4}h2{font-size:20px}
+small,.muted,footer{font-size:14px;color:#506964}small{font-weight:600;letter-spacing:.08em}
+button,input{font:inherit;accent-color:#076654}button{min-height:42px;cursor:pointer;color:inherit;border:1px solid #a8bcb4;background:transparent;border-radius:7px;line-height:1.3;padding:8px 14px}button:hover{border-color:#076654;background:#e7f0ee}
+button[aria-pressed=true],#play{background:#105b53;color:white;border-color:#105b53}
+nav{gap:6px}button:focus-visible,input:focus-visible{outline:3px solid #bc5a10;outline-offset:3px}
+article{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:clamp(20px,4vw,50px);align-items:center;margin:18px 0}
+#sheet{display:block;width:100%;max-height:510px;aspect-ratio:1;touch-action:pan-y}
+#sheet,#detail{stroke-linejoin:round;stroke-linecap:round}
+#detail{width:100%;display:block;max-height:219px;margin:12px 0}
+.view{display:flex;justify-content:center;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+aside{min-width:0}aside p{margin:8px 0}#hint{min-height:3.4em}
+.fact{border-top:1px solid #c8d4cd;padding-top:12px;margin-top:14px;font-size:15px}
+#calc{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.legend{gap:18px;font-size:14px;justify-content:center}.legend span:before{content:"";display:inline-block;margin-right:6px;width:19px;height:3px;background:var(--line);vertical-align:middle}
+.controls{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:17px 0;border-block:1px solid #bccbc5}
+#seek{width:100%;margin:0;cursor:pointer;min-width:0;height:40px}
+#steps{display:flex;justify-content:space-between;margin-top:10px;gap:5px}
+#steps button{font-size:14px;border-color:transparent;padding:5px 10px}
+#steps button[aria-current=step]{font-weight:650;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+#play{width:90px}#angle{font-size:14px;font-variant-numeric:tabular-nums;text-align:right;min-width:230px}
+footer{margin-top:17px}b{color:#096651}label{cursor:pointer}
+@media(min-width:721px) and (max-height:820px){
+  main{padding-block:18px}header{padding-bottom:12px}article{margin:10px 0}
+  #sheet{max-height:390px}#detail{max-height:175px;margin:7px auto}
+  #hint{min-height:0}#position{min-height:3.4em}.controls{padding:10px 0}
+  .fact{margin-top:9px;padding-top:6px}#steps,footer{margin-top:6px}
+}
+@media(max-width:720px){
+  header{gap:14px;padding-bottom:14px}nav{gap:4px}
+  main{display:flex;flex-direction:column}article{display:contents}section{margin-block:8px 16px}aside{order:4;margin-top:16px}footer{order:5}
+  #sheet{max-height:330px}#detail{max-height:195px}
+  #angle{grid-column:1/3; text-align:center; min-width:0}
+  .controls{gap:5px 14px;padding:8px 0}
+  #steps button{padding:5px 3px;font-size:13px}nav button{font-size:14px;padding:7px 10px}
+  .legend{font-size:13px;gap:10px}#hint{min-height:0}#calc{font-size:18px}
+  #steps{margin-top:3px}#play{width:76px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<main>
+  <header>
+    <div><small>折形谱　/　双色折纸设计</small><h1>把直纸边藏进折角</h1></div>
+    <nav aria-label="选择构造"><button id="integer" aria-pressed="true">14 等分</button><button id="gain" aria-pressed="false">高利用率</button><button id="control" aria-pressed="false">反向对照</button></nav>
+  </header>
+  <article>
+    <section>
+      <svg id="sheet" viewBox="-1.22 -1.23 2.44 2.46" role="img" aria-label="单张方纸四角联动的三维投影"></svg>
+      <div class="view"><label><input id="zoom" type="checkbox"> 放大左上角</label><label><input id="slant" type="checkbox" checked> 斜视过程</label><label><input type="checkbox" id="mark" checked> 标出原纸边 OD</label></div>
+    </section>
+    <aside>
+      <h2 id="stage" aria-live="polite"></h2>
+      <p id="hint"></p>
+      <svg id="detail" viewBox="-0.22 -0.17 1.48 1.38" role="img" aria-label="原纸左上角折向图，白面朝上"></svg>
+      <div class="legend"><span style="--line:#be3541">山折 M</span><span style="--line:#1e65b0">谷折 V</span><span style="--line:#cb650b">原纸边 OD</span></div>
+      <p class="muted" id="position"></p>
+      <div class="fact">折平后的内部色界 / 原纸周长</div>
+      <div id="calc"></div>
+    </aside>
+  </article>
+  <div class="controls">
+    <button id="play">重播</button>
+    <input id="seek" type="range" min="0" max="1000" step="1" value="1000" aria-label="折叠进度">
+    <span id="angle"></span>
+  </div>
+  <div id="steps" aria-label="跳到折叠阶段">
+    <button data-at="0">展开</button><button data-at="245">收拢 P</button><button data-at="550">角部叠平</button><button data-at="775">翻入</button><button data-at="1000">成品</button>
+  </div>
+  <footer>白面朝上，背面为墨色。橙线追踪纸边 OD，虚线可透视遮挡。青线是捷径版取代 OD 的两条折棱。演示按零厚度刚性面计算，可按逐角顺序试折，尚未实纸验证。</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const pi = Math.PI;
+const examples = [
+  {t:7, x:2, b:2, k:5+4*Math.SQRT2, note:"左上角取 7 × 7 格。P(2,1)，B(0,2)，D(5,0)。"},
+  {t:5, x:1, b:30/23, k:17+3*Math.sqrt(34), note:"左上角取 5 × 5 格。P(1,1)，D 与 E 重合。将直线 OP 关于 PA 镜射，交 OA 于 B(0,30/23)。"},
+  {t:7, x:2, b:2, k:5-4*Math.SQRT2, note:"保持 14 等分版的全部位置。每个角把 PO、PD 改为山折，PB 仍为谷折。"}
+];
+const sign = (a,b,c) => (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+function reflect(v,p,q) {
+  const x=q[0]-p[0], y=q[1]-p[1], u=2*sign(p,q,v)/(x*x+y*y);
+  return [v[0]+y*u,v[1]-x*u];
+}
+// Signed normal displacement under an axis rotation. The projected position is
+// the cosine interpolation of the point and its full reflection.
+function move(v,p,q,angle) {
+  const mirror=reflect(v,p,q), t=(1-Math.cos(angle))/2;
+  const h=sign(p,q,v)/Math.hypot(q[0]-p[0],q[1]-p[1]);
+  return [(1-t)*v[0]+t*mirror[0], (1-t)*v[1]+t*mirror[1], Math.abs(angle)===pi?0:-Math.sin(angle)*h];
+}
+function pose(model,progress) {
+  const {t,x,b,k}=model, a=Math.min(1,progress/550);
+  const u=Math.tan(pi*a/2)/Math.sqrt(Math.abs(k));
+  const pa=a===1?pi:2*Math.atan(u), pd=a===1?Math.sign(k)*pi:2*Math.atan(k*u);
+  const ae=pi*Math.max(0,(progress-550)/450);
+  const point={A:[0,t,0],E:[t,0,0],O:[0,0,0],D:[5,0,0],P:[x,1,0],B:[0,b,0]};
+  point.B=move(point.B,point.P,point.A,pa);
+  point.O=move(point.O,point.P,point.D,pd);
+  if (ae>0) for(const id of Object.keys(point))
+    point[id]=move(point[id],point.A,point.E,ae);
+  return {point,pa,pd,ae};
+}
+// Intersect projected convex panels and compare depths only on the overlap.
+function overlap(poly,clip) {
+  let ring=poly;
+  for(let i=0;i<clip.length && ring.length;i++) {
+    const a=clip[i], b=clip[(i+1)%clip.length], acc=[];
+    let x=ring[ring.length-1], s=sign(a,b,x);
+    for(const y of ring) {
+      const d=sign(a,b,y);
+      if((s>0)!==(d>0)) acc.push([0,1].map(j=>x[j]+(y[j]-x[j])*s/(s-d)));
+      if(d>=0) acc.push(y);
+      x=y;s=d;
+    }
+    ring=acc;
+  }
+  return ring;
+}
+function signedArea(poly) {
+  return poly.reduce((v,p,i)=>v+sign([0,0],p,poly[(i+1)%poly.length]),0);
+}
+function depth(f,p) {
+  const [a,b,c]=f.poly;
+  return (sign(a,b,p)*c[2]+sign(b,c,p)*a[2]+sign(c,a,p)*b[2])/sign(a,b,c);
+}
+function ordered(faces) {
+  const before=faces.map(()=>new Set());
+  for(let i=0;i<faces.length;i++) for(let j=i+1;j<faces.length;j++) {
+    const a=faces[i], b=faces[j], zone=overlap(a.poly,b.poly);
+    if(Math.abs(signedArea(zone))<1e-11) continue;
+    const p=[0,1].map(k=>zone.reduce((v,x)=>v+x[k],0)/zone.length);
+    const dz=depth(a,p)-depth(b,p);
+    if(dz>1e-9 || (Math.abs(dz)<=1e-9 && a.rank>b.rank)) before[i].add(j);
+    else before[j].add(i);
+  }
+  const result=[];
+  while(result.length<faces.length) {
+    const i=before.findIndex(v=>v && v.size===0);
+    if(i<0) throw Error("投影遮挡关系成环");
+    result.push(faces[i]);before[i]=null;
+    for(const row of before) if(row) row.delete(i);
+  }
+  return result;
+}
+function shape(points,fill,stroke,width,dash="") {
+  return '<polygon points="'+points.map(p=>p.slice(0,2).join(",")).join(" ")+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+}
+function line(a,b,color,width,dash="") {
+  return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+}
+function creaseTone(model,edge){
+  return edge==="PA" || (model.k<0 && ["PO","PD"].includes(edge)) ? "#be3541" : "#1e65b0";
+}
+function draw(model,progress,tilt,mark) {
+  const {t}=model, {point,pa,pd,ae}=pose(model,progress);
+  const pitch=tilt?0.52*Math.sin(pi*progress/1000):0;
+  function eye(p,k) {
+    let [x,y,z]=[p[0]/t-1,p[1]/t-1,p[2]/t];
+    for(let j=0;j<k;j++) [x,y]=[-y,x];
+    return [x,y*Math.cos(pitch)-z*Math.sin(pitch),y*Math.sin(pitch)+z*Math.cos(pitch)];
+  }
+  const faces=[], group=[];
+  function face(vertices,rank) {
+    const area=signedArea(vertices);
+    if(Math.abs(area)<1e-10) return;
+    const poly=area>0?vertices:vertices.slice().reverse();
+    const [a,b,c]=poly;
+    const u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]);
+    const nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0];
+    const light=(.32*nx+.38*ny+.77*nz)/Math.hypot(nx,ny,nz);
+    const fill=area>0?'hsl(45 26% '+(86+light*14)+'%)':'hsl(180 53% '+(18+light*10)+'%)';
+    faces.push({poly,fill,rank});
+  }
+  face([0,1,2,3].map(k=>eye(point.A,k)),0);
+  for(let k=0;k<4;k++) {
+    const v=Object.fromEntries(Object.entries(point).map(([id,p])=>[id,eye(p,k)]));
+    group.push(v);
+    const names=model.k<0?["POD","PBO","PAB","APDE"]:["PBO","PAB",t===5?"APD":"APDE","POD"];
+    const orient=sign(v.A,v.P,v.D);
+    names.forEach((ids,i)=>face([...ids].map(j=>v[j]),orient>0?i+1:4-i));
+  }
+  let out=ordered(faces).map(f=>shape(f.poly,f.fill,"#234449",.0045)).join("");
+  for(const v of group) {
+    if(progress===0) {
+      for(const [p,q] of ["AE","PB","PO","PD","PA"])
+        out+=line(v[p],v[q],creaseTone(model,p+q),.009);
+    }
+  }
+  const v=group[0];
+  if(mark) {
+    const dash=model.k<0 || progress===0?"":".025 .023";
+    out+=line(v.O,v.D,"#fff7e6",.019,dash);
+    out+=line(v.O,v.D,"#ec821b",.011,dash);
+    if(model.k>0 && progress>=550) for(const [p,q] of ["OP","PD"]) {
+      out+=line(v[p],v[q],"#043937",.026);
+      out+=line(v[p],v[q],"#31dbbc",.014);
+    }
+  }
+  return {out,pa,pd,ae,focus:v};
+}
+function detail(model) {
+  const {t,x,b}=model;
+  const v={A:[0,1],E:[1,0],O:[0,0],P:[x/t,1/t],D:[5/t,0],B:[0,b/t]};
+  let html=shape([[0,0],[1,0],[1,1],[0,1]],"white","#b5c4bc",.005);
+  for(let i=1;i<t;i++) html+=line([i/t,0],[i/t,1],"#cddbd5",.004)+line([0,i/t],[1,i/t],"#cddbd5",.004);
+  html+=line(v.O,v.A,"#163a40",.013)+line(v.O,v.E,"#163a40",.013)+line(v.O,v.D,"#cb650b",.017);
+  for(const [p,q] of ["AE","PB","PO","PD","PA"]) html+=line(v[p],v[q],creaseTone(model,p+q),.012);
+  for(const [id,[dx,dy]] of Object.entries({A:[-.085,.035],B:[-.085,.034],O:[-.08,-.05],P:[.045,.112],D:[0,-.055],E:[.03,-.055]})){
+    if(t===5 && id==="E")continue;
+    html+='<text x="'+(v[id][0]+dx)+'" y="'+(v[id][1]+dy)+'" text-anchor="middle" font-size=".097" font-weight="600" fill="#183d40">'+(id==="D" && t===5?"D=E":id)+'</text>';
+  }
+  return html;
+}
+const steps=[
+  ["白面朝上，先定位一个角","在左上角打好红山、蓝谷。其余三角围绕纸心作四分之一圈旋转，依次复制。"],
+  ["四条折痕联动","暂不折 AE。固定靠近 AE 的纸面，抬起 O，压低 B。沿 PD 的折角先变大，P 处的四片一起收拢。"],
+  ["检查翻入前的层序","在原纸角上，从下到上依次为 PBO、PAB、PAED、POD。纸叠仍在角内。"],
+  ["沿 AE 整叠上翻","把压平的角片一同翻到中央菱形上。过了竖直位置，原先在下面的纸片转到上面。"],
+  ["用折棱接出更长的色界","原纸边 OD 转到纸层里。追踪 O 到 P、P 到 D 两条折棱，沿同一方向重复四次，色界就能闭合。"]
+];
+let mode=0, player=0;
+const controls=[
+  ["同一组点，只改两条折向","保持 14 等分版的坐标。PA、PO、PD 为山折，PB 和 AE 为谷折。"],
+  ["把 O 和 B 一同压低","先固定 PAED，暂不动 AE。与 14 等分版比较，O 这次也朝下，PD 从谷折换成了山折。"],
+  ["同样的落点，另一套层序","从下到上依次为 POD、PBO、PAB、PAED。原来在最上方的 POD 已到最下方。"],
+  ["沿 AE 整叠上翻","原先在最下方的 POD 翻到最上方。把进度留在这里，切换到 14 等分版比较两组层序。"],
+  ["直纸边重新显露","OD 从头到尾长 5 格，正好等于它占用的原纸边长。四个角都沿直线显色，白图 EU 回到 1。"]
+];
+function select(id) {
+  mode=id;
+  $("integer").setAttribute("aria-pressed",id===0);
+  $("gain").setAttribute("aria-pressed",id===1);
+  $("control").setAttribute("aria-pressed",id===2);
+  $("detail").setAttribute("aria-label",id===2?"左上角白面朝上，PA、PO、PD 山折，AE、PB 谷折":"左上角白面朝上，PA 山折，AE、PB、PO、PD 谷折");
+  const m=examples[id], s=2*m.t, delta=id===2?0:Math.hypot(m.x,1)+Math.hypot(5-m.x,1)-5;
+  $("position").textContent=m.note;
+  $("calc").textContent=(4*(s+delta)).toFixed(5)+" / "+(4*s)+" ≈ "+(1+delta/s).toFixed(5);
+  $("detail").innerHTML=detail(m);
+  update();
+}
+function update() {
+  const progress=$("seek").valueAsNumber;
+  const m=examples[mode], r=draw(m,progress,$("slant").checked,$("mark").checked);
+  const zoom=$("zoom").checked;
+  $("sheet").setAttribute("viewBox",zoom?"-1.14 -1.14 1.28 1.28":"-1.22 -1.23 2.44 2.46");
+  if(zoom){
+    const labels=[];
+    for(const [key,base] of [["O",3.75],["B",pi],["P",1],["D",-.75]]){
+      const [x,y]=r.focus[key];
+      for(let j=0;j<=12;j++){
+        const a=base+j*pi/6, u=x+.077*Math.cos(a),v=y+.077*Math.sin(a);
+        if(labels.some(([l,m])=>Math.hypot(l-u,m-v)<.088))continue;
+        if(Object.values(r.focus).some(p=>Math.hypot(u-p[0],v-p[1])<.05))continue;
+        labels.push([u,v]);
+        const tone=key==="O"?"#983e00":"#103839";
+        r.out+=line([x,y],[u,v],tone,.004)
+          +'<circle cx="'+x+'" cy="'+y+'" r=".009" fill="'+tone+'"/>'
+          +'<circle cx="'+u+'" cy="'+v+'" r=".036" fill="#fff" stroke="'+tone+'" stroke-width=".003"/>'
+          +'<text x="'+u+'" y="'+(v+.015)+'" font-size=".044" font-weight="600" text-anchor="middle" fill="'+tone+'">'+key+'</text>';
+        break;
+      }
+    }
+  }
+  $("sheet").innerHTML=r.out;
+  const stage=progress===0?0:progress<550?1:progress===550?2:progress<1000?3:4;
+  const [label,hint]=(mode===2?controls:steps)[stage];
+  if($("stage").textContent!==label) $("stage").textContent=label;
+  $("hint").textContent=hint.replace("PAED",m.t===5?"PAE":"PAED");
+  const deg=a=>Math.round(Math.abs(a)*180/pi)+"°";
+  $("angle").textContent="PA "+deg(r.pa)+"　PD "+deg(r.pd)+"　AE "+deg(r.ae);
+  $("seek").setAttribute("aria-valuetext",label+"，进度 "+Math.round(progress/10)+"%");
+  $("play").textContent=player?"暂停":progress===1000?"重播":"播放";
+  document.querySelectorAll("[data-at]").forEach((button,i)=>button.setAttribute("aria-current",i===stage?"step":"false"));
+}
+function pause(){
+  cancelAnimationFrame(player);player=0;
+}
+function jump(n){
+  pause();$("seek").value=n;update();
+}
+$("play").onclick=()=>{
+  if(player){pause();update();return}
+  if($("seek").valueAsNumber===1000)$("seek").value=0;
+  const start=performance.now(), value=$("seek").valueAsNumber;
+  function animate(now){
+    const p=value+(now-start)/9;
+    const n=value<550 && p>=550?Math.max(550,p-68):p;
+    $("seek").value=Math.min(1000,Math.round(n));
+    player=n>=1000?0:requestAnimationFrame(animate);
+    update();
+  }
+  player=requestAnimationFrame(animate);
+};
+$("seek").oninput=()=>jump($("seek").value);
+$("integer").onclick=()=>select(0);
+$("gain").onclick=()=>select(1);
+$("control").onclick=()=>select(2);
+$("zoom").onchange=$("slant").onchange=$("mark").onchange=update;
+document.querySelectorAll("[data-at]").forEach(btn=>btn.onclick=()=>jump(btn.dataset.at));
+select(0);
+</script>
+</html>

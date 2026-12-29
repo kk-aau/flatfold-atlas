@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1020 375" width="1020" height="375" role="img" aria-labelledby="title desc">
+  <title id="title">十四等分四角折法与反向对照</title>
+  <desc id="desc">左图只画左上七格，PA 红山，AE、PB、PO、PD 蓝谷。中图四角同向旋转，橙色的折棱取代原纸边。右图各角将 PO、PD 改山折，显出直线 OD。</desc>
+  <defs>
+    <path id="blade" d="M0 7 L7 0 7 2 6 5 4 6 4 4 Z"/>
+    <path id="other" d="M0 7 L7 0 7 2 4 6 4 4 Z"/>
+    <path id="mesh" d="M1 0V7M2 0V7M3 0V7M4 0V7M5 0V7M6 0V7M0 1H7M0 2H7M0 3H7M0 4H7M0 5H7M0 6H7"/>
+  </defs>
+  <rect width="1020" height="375" fill="#f7f8f5"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#18333a">
+    <g font-size="19" font-weight="bold">
+      <text x="100" y="34">原纸的左上角</text>
+      <text x="453" y="34">四角同向旋转</text>
+      <text x="784" y="34">每角改两条折向</text>
+    </g>
+    <path d="M335 20V352M683 20V352" stroke="#d3dcd8"/>
+    <g transform="translate(61 80) scale(29)">
+      <rect height="7" width="7" fill="white" stroke="#c7d3ce" stroke-width=".04"/>
+      <use xlink:href="#mesh" fill="none" stroke="#dbe4df" stroke-width=".027"/>
+      <path d="M0 7V0H7" stroke="#18333a" stroke-width=".086" fill="none"/>
+      <path d="M0 7L7 0M0 0L2 1 0 2M2 1L5 0" stroke="#1465bd" fill="none" stroke-width=".081"/>
+      <path d="M0 7L2 1" stroke="#d02f37" stroke-width=".091"/>
+      <circle cx="2" cy="1" r=".115"/>
+    </g>
+    <g font-size="16" font-weight="bold">
+      <text x="41" y="73">O</text><text x="41" y="144">B</text><text x="41" y="289">A</text>
+      <text x="126" y="130">P</text><text x="200" y="70">D</text><text x="259" y="70">E</text>
+    </g>
+    <g fill="#173f47">
+      <g transform="translate(398 66) scale(16)">
+        <path d="M0 7L7 0 14 7 7 14Z" fill="#ffffff" stroke="#173f47" stroke-width=".08"/>
+        <use xlink:href="#blade"/>
+        <use xlink:href="#blade" transform="rotate(90 7 7)"/>
+        <use xlink:href="#blade" transform="rotate(180 7 7)"/>
+        <use xlink:href="#blade" transform="rotate(270 7 7)"/>
+        <path d="M4 6L7 2" fill="none" stroke="#e3f6f4" stroke-width=".1" stroke-dasharray=".26 .2"/>
+        <path d="M4 6L6 5 7 2" fill="none" stroke="#e76525" stroke-width=".19" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(738 66) scale(16)">
+        <path d="M0 7L7 0 14 7 7 14Z" fill="#ffffff" stroke="#173f47" stroke-width=".08"/>
+        <use xlink:href="#other"/>
+        <use xlink:href="#other" transform="rotate(90 7 7)"/>
+        <use xlink:href="#other" transform="rotate(180 7 7)"/>
+        <use xlink:href="#other" transform="rotate(270 7 7)"/>
+        <path d="M4 6L7 2" fill="none" stroke="#e76525" stroke-width=".19"/>
+      </g>
+    </g>
+    <g font-size="16">
+      <text x="107" y="323"><tspan fill="#c02b32">红山 M</tspan>　<tspan fill="#155da9">蓝谷 V</tspan></text>
+      <text x="96" y="349">O 为原点，P = (2, 1)</text>
+      <text x="435" y="323">OP + PD = √5 + √10</text>
+      <text x="439" y="349" font-weight="bold" fill="#02675c">白图 EU ≈ 1.02845</text>
+      <text x="742" y="323">PO、PD 改山折，露出 OD = 5</text>
+      <text x="804" y="349" font-weight="bold">白图 EU = 1</text>
+    </g>
+  </g>
+</svg>
