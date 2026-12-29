@@ -73,7 +73,7 @@ def catalogue():
         except ValueError as exc:
             raise ValueError(f"{path.name}，{exc}") from exc
     require(entries, "未找到方法")
-    lines = ["# 平面折纸方法目录", "",
+    lines = ["# 折纸设计与几何折叠方法目录", "",
              "按当前问题选择，先读对应条目的前提和证据范围。目录由 methods.py 生成，修改方法原文后重建。"]
     active = None
     stages = ["读图", "表达", "构造", "优化", "验算"]
@@ -127,7 +127,7 @@ def add(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="维护平面折纸设计方法库")
+    parser = argparse.ArgumentParser(description="维护折纸设计与几何折叠方法库")
     cmds = parser.add_subparsers(dest="action", required=True)
     check = cmds.add_parser("check", help="只读检查条目、索引与本地引用")
     check.add_argument("--project", type=Path, help="显式检查指定的折纸工坊源码树")

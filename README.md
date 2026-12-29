@@ -1,15 +1,20 @@
-# 折形谱 · FlatFold Atlas
+# 折形谱 · 折纸设计与几何折叠
 
-从一幅双色图案出发，怎样安排纸边、改变折向、减少叠层，最终验证折出来的图案？
+从一片枫叶反推折痕，从几条河流读出纸尖的分叉，或检查一张纸样能否包住两种长方体。先定成品、材料和允许的动作，再选择判据。平折、空间姿态、连续运动和展开分别给出证据。
 
-《折形谱》把这些设计判断整理成可逐条修订的平面折纸方法库。可以直接阅读，也可以作为 Codex 的项目技能 `$flat-origami-design` 使用。
+《折形谱》是一套可逐条修订的折纸设计方法和计算脚本。可以直接阅读，也可以作为 Codex 项目技能 `$origami-design` 使用。
 
-**[浏览方法目录](references/catalog.md) · [阅读技能入口](SKILL.md) · [新增或修订方法](references/maintenance.md)**
+**[浏览方法目录](references/catalog.md) · [按输入选择算法](references/algorithms.md) · [阅读技能入口](SKILL.md) · [新增或修订方法](references/maintenance.md)**
 
 ## 从一个问题开始
 
 | 你遇到的情况 | 建议先看 |
 |---|---|
+| 纸尖分组能否同时成立，哪两对纸尖限制尺寸 | [河流与树](methods/river-tree.md) · [纸上尺度](methods/tree-scale.md) |
+| 只有折痕坐标，要找山谷改错的位置 | [批查全图内点](methods/cp-vertices.md) · [按方向消褶](methods/vertex-rays.md) |
+| 能折平的单点折到一半，为什么边对不上 | [选线与山谷](methods/hinge-subset.md) · [空间折角闭合](methods/vertex-pose.md) |
+| 杆系在一般位置不动，当前姿态是否特殊 | [泛型刚性](methods/bar-rigidity.md) · [一阶速度与内力](methods/bar-pose.md) |
+| 要展开三角网格、拼接多边形或共用箱体纸样 | [点铰展开](methods/triangle-strip.md) · [整边粘合](methods/edge-glue.md) · [多箱体覆盖](methods/box-net.md) |
 | 想先画出成品，再反推纸从哪里来、折线落在哪里 | [神谷的成品优先思路](methods/finished-form.md) · [五裂红叶与双色横画](references/finished-form-examples.md) |
 | 看得懂成品，却不知道斜折从哪里来 | [读参考图](methods/read-crease-pattern.md) · [七段转向](methods/seven-crease-junction.md) |
 | 想折汉字、数字或符号，一个色块要靠多片纸拼出 | [目标色区](methods/target-mask.md) · [纸边与折返](methods/boundary-route.md) |
@@ -29,6 +34,10 @@
 
 | 想验证的判断 | 命令 | 核对结果 |
 |---|---|---|
+| 六条候选折痕中哪些可以留平 | `python -B scripts/folding.py plan_vertex --example` | 原顺序 MMVFMF，F 表示留平 |
+| 四个纸尖按现有坐标最多能放多大 | `python -B scripts/folding.py plan_tree --example` | 上界 6/7，若尺度为 1，A–C 和 B–D 两对间距不足 |
+| 共线三杆的中点真能抬起吗 | `python -B scripts/folding.py bar_pose --example` | 存在一阶速度，三角不等式取等使实际抬升不可能 |
+| 一张 22 格的纸样能否包两种箱体 | `python -B scripts/folding.py box_net --example` | 5×1×1 与 3×2×1 的格面均恰覆盖一次 |
 | 一片枫叶的五个叶裂该怎样错开 | `python -B scripts/finished_form.py --side 150` | 斜片内端上移 9.10 mm，右横片再向右、向上各移 4.55 mm。这里量的是成品位置 |
 | 8×8 棋盘能否把内色界长度直接当作 EU 的分子 | `python -B scripts/boundary_route.py --checker 8 --side 28` | 内界 112，每色含外框的闭路 128，EU 均为 8/7 |
 | 为什么整格统计会漏掉一段色界 | `python -B scripts/edge_usage.py` | 7373 有 √2−1 格完全没有纸边投影 |
@@ -55,15 +64,13 @@
 
 ## 在一个项目里使用
 
-在目标项目根目录执行以下命令。若已有同名目录，先核对它的来源。
+使用本版时将完整的 `origami-design` 文件夹放入目标项目的 `.agents/skills/`，确认 `.agents/skills/origami-design/SKILL.md` 存在。若是就地更新旧版，先核实旧目录指向，保留已有修改。不要在同一项目并列安装两份内容相同的技能。
 
-```sh
-git clone https://github.com/kk-aau/flatfold-atlas.git .agents/skills/flat-origami-design
-```
+原仓库名 `flatfold-atlas` 保留。技能标识由 `flat-origami-design` 变更为 `origami-design`，原有方法文件名、算例和调用脚本继续使用。发现机制见 [Codex 技能文档](https://developers.openai.com/codex/skills/)。
 
-仓库名是 `flatfold-atlas`，技能标识是 `flat-origami-design`。可以显式调用，也可以按描述自动选择。发现机制见 [Codex 技能文档](https://developers.openai.com/codex/skills/)。
+> 用 $origami-design 分析这张双面异色的数字 CP。保留正方纸，标出最厚区来自哪里，再判断能否靠局部转向减层。
 
-> 用 $flat-origami-design 分析这张双面异色的数字 CP。保留正方纸，标出最厚区来自哪里，再判断能否靠局部转向减层。
+> 用 $origami-design 检查这个四射线折点的中间姿态。区分一帧的折角闭合与全程可动，标出需要额外验证的碰撞。
 
 本仓库提供方法、维护工具和验证案例。引用的原作及其作者保有各自的署名和使用条件。读图结论、独立构造和试验数据按条目标明来源。折纸工坊的生成器、布局数据和用户工程由各自项目管理。没有工坊源码也可以查阅方法、运行目录校验和独立测试。调用技能不会自动安装应用、改写工程或推送到 GitHub。
 
