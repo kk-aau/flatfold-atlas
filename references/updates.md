@@ -17,12 +17,12 @@
 
 ## 来源和安装边界
 
-检查仅通过 HTTPS 读取[官方 main 的 VERSION](https://raw.githubusercontent.com/kk-aau/flatfold-atlas/main/VERSION)，不跟随重定向。部分地区或网络无法访问 raw.githubusercontent.com，此时检查结果未知，可在网络恢复后用 `--check` 重试或手动核对官方仓库里的版本号。按三段十进制整数比较，例如 `2027.1.10` 高于 `2027.1.2`。维护者发布新版时应递增根目录 `VERSION`，同版本提交不会触发更新。
+检查通过 HTTPS 读取官方 main 的 [VERSION](https://github.com/kk-aau/flatfold-atlas/blob/main/VERSION)。先使用 GitHub API，在连接失败或响应状态异常时试用官方原始文件地址。只查询公开版本号，不上传工程、安装路径或本地版本，不跟随重定向。两个地址都不可用时沿用本地版本，网络恢复后可用 `--check` 重试。按三段十进制整数比较，例如 `2027.1.10` 高于 `2027.1.2`。维护者发布新版时应递增根目录 `VERSION`，同版本提交不会触发更新。
 
 自动更新意味着信任官方主分支上的新技能内容。只在用户明确同意后开启。更新器自身不会运行新下载的技能脚本。成功后按提示重新加载技能并核对短提交号，避免沿用旧入口。
 
 - **Git 克隆**需用独立仓库，`origin` 为 `https://github.com/kk-aau/flatfold-atlas.git`，当前分支为 `main`。只抓取官方主分支，核对版本和祖先关系，再次检查本地状态后用 `--ff-only --no-overwrite-ignore` 快进。禁用交互凭据和 Git 钩子。自定义仓库配置可能导致拒绝更新。
 - **ZIP、复制安装及嵌在其他仓库中的普通目录**只能提醒。可从[官方仓库](https://github.com/kk-aau/flatfold-atlas)取新版放到新目录，核对版本并保留个人修改后再切换。即使设置了自动模式也不会覆盖这些副本。
-- **更新被拒绝或中断**时先用 `git status` 和 `git log -1 --oneline` 核对分支、提交及文件。备份本地工作，处理未完成的合并、分叉、未跟踪或同名忽略文件，再手动重试。脚本不强推、不重置、不自动暂存或清理本地工作。若抓取成功而快进失败，Git 对象和 `FETCH_HEAD` 可能已刷新。
+- **更新被拒绝或中断**时先用 `git status` 和 `git log -1 --oneline` 核对分支、提交及文件。备份本地工作，处理未完成的合并、分叉、未跟踪或同名忽略文件，再手动重试。脚本不强推、不重置、不自动暂存或清理本地工作。若抓取成功而快进失败，Git 对象、`origin/main` 和 `FETCH_HEAD` 可能已刷新。
 
 离线回归可运行 `python -B -m unittest discover -s tests -p test_update_skill.py`。测试在临时目录创建仓库，以本地提交替代联网抓取。

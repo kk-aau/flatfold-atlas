@@ -82,10 +82,16 @@ class Policy(Installation):
             res = con.getresponse.return_value
             res.status = 302
             check = self._original_latest
-            with self.assertRaises(updater.Skip):
+            with self.assertRaises(OSError):
                 check()
-            ctor.assert_called_once_with("raw.githubusercontent.com", timeout=4)
-            con.request.assert_called_once_with("GET", "/kk-aau/flatfold-atlas/main/VERSION")
+            self.assertEqual([a.args[0] for a in ctor.call_args_list],
+                             ["api.github.com", "raw.githubusercontent.com"])
+            self.assertEqual(con.request.call_args_list[0].args,
+                             ("GET", "/repos/kk-aau/flatfold-atlas/contents/VERSION?ref=main"))
+            self.assertEqual(con.request.call_args_list[1].args,
+                             ("GET", "/kk-aau/flatfold-atlas/main/VERSION"))
+            for args in con.request.call_args_list:
+                self.assertEqual(set(args.kwargs["headers"]), {"Accept", "User-Agent"})
             res.status = 200
             res.read.return_value = b"2027.1.10\r\n"
             self.assertEqual(check(), (2027, 1, 10))
@@ -93,6 +99,21 @@ class Policy(Installation):
                 res.read.return_value = data
                 with self.assertRaises(updater.Skip):
                     check()
+
+    def test_official_fallback_and_bad_marker(self):
+        with patch.object(updater.http.client, "HTTPSConnection") as ctor:
+            con = ctor.return_value
+            con.request.side_effect = [ConnectionResetError(), None]
+            response = con.getresponse.return_value
+            response.status = 200
+            response.read.return_value = b"2027.1.10\n"
+            self.assertEqual(self._original_latest(), (2027, 1, 10))
+            self.assertEqual(con.close.call_count, 2)
+            con.request.side_effect = None
+            response.read.return_value = b"unexpected"
+            with self.assertRaises(updater.Skip):
+                self._original_latest()
+            self.assertEqual(con.close.call_count, 3)
 
     _original_latest = staticmethod(updater.latest)
 
@@ -189,7 +210,7 @@ class Transport(unittest.TestCase):
             self.assertEqual(updater.fetch(), "a" * 40)
             call = run.call_args_list[0]
             self.assertEqual(call.args[0][-2:], [
-                "https://github.com/kk-aau/flatfold-atlas.git", "refs/heads/main"])
+                "https://github.com/kk-aau/flatfold-atlas.git", "refs/heads/main:refs/remotes/origin/main"])
             self.assertIn("http.followRedirects=false", call.args[0])
             self.assertEqual(call.kwargs["env"]["GIT_ALLOW_PROTOCOL"], "https")
             self.assertEqual(call.kwargs["env"]["GIT_TERMINAL_PROMPT"], "0")

@@ -32,16 +32,31 @@ def label(v):
     return ".".join(map(str, v))
 
 
+ENDPOINTS = (
+    ("api.github.com", "/repos/kk-aau/flatfold-atlas/contents/VERSION?ref=main",
+     "application/vnd.github.raw+json"),
+    ("raw.githubusercontent.com", "/kk-aau/flatfold-atlas/main/VERSION", "text/plain"),
+)
+
+
 def latest():
-    connection = http.client.HTTPSConnection("raw.githubusercontent.com", timeout=4)
-    try:
-        connection.request("GET", "/kk-aau/flatfold-atlas/main/VERSION")
-        res = connection.getresponse()
-        if res.status != 200:
-            raise Skip(f"版本服务器返回 HTTP {res.status}")
-        return version(res.read(64))
-    finally:
-        connection.close()
+    # Only the public three-component version marker is needed. No private headers.
+    for host, path, accept in ENDPOINTS:
+        try:
+            connection = http.client.HTTPSConnection(host, timeout=3)
+            try:
+                connection.request("GET", path, headers={
+                    "Accept": accept, "User-Agent": "origami-design-version-check",
+                })
+                res = connection.getresponse()
+                if res.status == 200:
+                    return version(res.read(64))
+                # Do not follow a redirect. Try the other official endpoint only.
+            finally:
+                connection.close()
+        except (OSError, http.client.HTTPException):
+            continue
+    raise OSError("官方版本端点暂时不可用")
 
 
 def state_dir():
@@ -113,7 +128,7 @@ def ready():
 
 def fetch():
     git("fetch", "--no-tags", "--no-recurse-submodules", "--no-auto-maintenance",
-        ORIGIN, "refs/heads/main", timeout=15)
+        ORIGIN, "refs/heads/main:refs/remotes/origin/main", timeout=15)
     return git("rev-parse", "--verify", "FETCH_HEAD^{commit}").decode("ascii")
 
 
