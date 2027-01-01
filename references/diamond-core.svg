@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 545" width="1200" height="545" role="img" aria-labelledby="t d">
+<title id="t">斜方心十二线与四角来纸</title><desc id="d">正面朝上，原纸 24、方心 12。外角谷线送到成品中线。示意图与右侧厚度由基本型计算。</desc>
+<rect width="1200" height="545" fill="#fafbf8"/>
+<text x="36" y="46" fill="#172d3d" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start" font-size="28">斜方心  /  十二线基本型</text>
+<text x="1163" y="45" fill="#126a65" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="end" font-size="20">原纸 24   ·   方心 12   ·   只示基本型</text>
+<path d="M36.000 68.000L1164.000 68.000" fill="none" stroke="#c8d3d0" stroke-width="1"/>
+<text x="42" y="109" fill="#172d3d" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start" font-size="21">01   展开折线</text>
+<rect x="42" y="136" width="324" height="324" fill="white"/>
+<text x="438" y="109" fill="#172d3d" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start" font-size="21">02   四角的落点</text>
+<rect x="438" y="136" width="324" height="324" fill="white"/>
+<text x="834" y="109" fill="#172d3d" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="start" font-size="21">03   静态层厚</text>
+<rect x="834" y="136" width="324" height="324" fill="white"/>
+<polygon points="204.000,183.449 318.551,298.000 204.000,412.551 89.449,298.000" fill="#d4eee7" stroke="#d4eee7" stroke-width="0.6"/>
+<path d="M42.000 136.000L366.000 136.000" fill="none" stroke="#162d3d" stroke-width="2.4"/>
+<path d="M42.000 345.449L251.449 136.000" fill="none" stroke="#2162c0" stroke-width="2"/>
+<path d="M42.000 183.449L366.000 183.449" fill="none" stroke="#dc3e40" stroke-width="2"/>
+<path d="M42.000 230.897L136.897 136.000" fill="none" stroke="#2162c0" stroke-width="2"/>
+<path d="M366.000 136.000L366.000 460.000" fill="none" stroke="#162d3d" stroke-width="2.4"/>
+<path d="M156.551 136.000L366.000 345.449" fill="none" stroke="#2162c0" stroke-width="2"/>
+<path d="M318.551 136.000L318.551 460.000" fill="none" stroke="#dc3e40" stroke-width="2"/>
+<path d="M271.103 136.000L366.000 230.897" fill="none" stroke="#2162c0" stroke-width="2"/>
+<path d="M366.000 460.000L42.000 460.000" fill="none" stroke="#162d3d" stroke-width="2.4"/>
+<path d="M366.000 250.551L156.551 460.000" fill="none" stroke="#2162c0" stroke-width="2"/>
+<path d="M366.000 412.551L42.000 412.551" fill="none" stroke="#dc3e40" stroke-width="2"/>
+<path d="M366.000 365.103L271.103 460.000" fill="none" stroke="#2162c0" stroke-width="2"/>
+<path d="M42.000 460.000L42.000 136.000" fill="none" stroke="#162d3d" stroke-width="2.4"/>
+<path d="M251.449 460.000L42.000 250.551" fill="none" stroke="#2162c0" stroke-width="2"/>
+<path d="M89.449 460.000L89.449 136.000" fill="none" stroke="#dc3e40" stroke-width="2"/>
+<path d="M136.897 460.000L42.000 365.103" fill="none" stroke="#2162c0" stroke-width="2"/>
+<text x="204.0" y="306.0" fill="#126a65" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="middle" font-size="20">方心</text>
+<polygon points="438.000,460.000 505.103,392.897 572.205,460.000" fill="#eaf0ec" stroke="#eaf0ec" stroke-width="0.6"/>
+<polygon points="438.000,460.000 438.000,325.795 505.103,392.897" fill="#eaf0ec" stroke="#eaf0ec" stroke-width="0.6"/>
+<polygon points="438.000,325.795 465.795,298.000 532.897,365.103 505.103,392.897" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="438.000,325.795 438.000,270.205 465.795,298.000" fill="#eaf0ec" stroke="#eaf0ec" stroke-width="0.6"/>
+<polygon points="505.103,392.897 532.897,365.103 600.000,432.205 572.205,460.000" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="572.205,460.000 600.000,432.205 627.795,460.000" fill="#eaf0ec" stroke="#eaf0ec" stroke-width="0.6"/>
+<polygon points="438.000,270.205 505.103,203.103 532.897,230.897 465.795,298.000" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="438.000,270.205 438.000,136.000 505.103,203.103" fill="#eaf0ec" stroke="#eaf0ec" stroke-width="0.6"/>
+<polygon points="465.795,298.000 532.897,230.897 600.000,298.000" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="465.795,298.000 600.000,298.000 532.897,365.103" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="532.897,365.103 600.000,298.000 600.000,432.205" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="600.000,432.205 667.103,365.103 694.897,392.897 627.795,460.000" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="600.000,432.205 600.000,298.000 667.103,365.103" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="627.795,460.000 694.897,392.897 762.000,460.000" fill="#eaf0ec" stroke="#eaf0ec" stroke-width="0.6"/>
+<polygon points="438.000,136.000 572.205,136.000 505.103,203.103" fill="#eaf0ec" stroke="#eaf0ec" stroke-width="0.6"/>
+<polygon points="505.103,203.103 572.205,136.000 600.000,163.795 532.897,230.897" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="532.897,230.897 600.000,163.795 600.000,298.000" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="600.000,298.000 667.103,230.897 734.205,298.000" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="600.000,298.000 734.205,298.000 667.103,365.103" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="600.000,298.000 600.000,163.795 667.103,230.897" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="667.103,365.103 734.205,298.000 762.000,325.795 694.897,392.897" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="694.897,392.897 762.000,325.795 762.000,460.000" fill="#eaf0ec" stroke="#eaf0ec" stroke-width="0.6"/>
+<polygon points="572.205,136.000 627.795,136.000 600.000,163.795" fill="#eaf0ec" stroke="#eaf0ec" stroke-width="0.6"/>
+<polygon points="600.000,163.795 627.795,136.000 694.897,203.103 667.103,230.897" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="667.103,230.897 694.897,203.103 762.000,270.205 734.205,298.000" fill="#1a354a" stroke="#1a354a" stroke-width="0.6"/>
+<polygon points="734.205,298.000 762.000,270.205 762.000,325.795" fill="#eaf0ec" stroke="#eaf0ec" stroke-width="0.6"/>
+<polygon points="627.795,136.000 762.000,136.000 694.897,203.103" fill="#eaf0ec" stroke="#eaf0ec" stroke-width="0.6"/>
+<polygon points="694.897,203.103 762.000,136.000 762.000,270.205" fill="#eaf0ec" stroke="#eaf0ec" stroke-width="0.6"/>
+<path d="M438.000 136.000L762.000 136.000" fill="none" stroke="#172d3d" stroke-width="1.7"/>
+<path d="M762.000 136.000L762.000 460.000" fill="none" stroke="#172d3d" stroke-width="1.7"/>
+<path d="M762.000 460.000L438.000 460.000" fill="none" stroke="#172d3d" stroke-width="1.7"/>
+<path d="M438.000 460.000L438.000 136.000" fill="none" stroke="#172d3d" stroke-width="1.7"/>
+<polygon points="834.000,460.000 901.103,392.897 968.205,460.000" fill="#34877e" stroke="#34877e" stroke-width="0.6"/>
+<polygon points="834.000,460.000 834.000,325.795 901.103,392.897" fill="#34877e" stroke="#34877e" stroke-width="0.6"/>
+<polygon points="834.000,325.795 861.795,298.000 928.897,365.103 901.103,392.897" fill="#97c9bd" stroke="#97c9bd" stroke-width="0.6"/>
+<polygon points="834.000,325.795 834.000,270.205 861.795,298.000" fill="#e2eeeb" stroke="#e2eeeb" stroke-width="0.6"/>
+<polygon points="901.103,392.897 928.897,365.103 996.000,432.205 968.205,460.000" fill="#97c9bd" stroke="#97c9bd" stroke-width="0.6"/>
+<polygon points="968.205,460.000 996.000,432.205 1023.795,460.000" fill="#e2eeeb" stroke="#e2eeeb" stroke-width="0.6"/>
+<polygon points="834.000,270.205 901.103,203.103 928.897,230.897 861.795,298.000" fill="#97c9bd" stroke="#97c9bd" stroke-width="0.6"/>
+<polygon points="834.000,270.205 834.000,136.000 901.103,203.103" fill="#34877e" stroke="#34877e" stroke-width="0.6"/>
+<polygon points="861.795,298.000 928.897,230.897 996.000,298.000" fill="#16485b" stroke="#16485b" stroke-width="0.6"/>
+<polygon points="861.795,298.000 996.000,298.000 928.897,365.103" fill="#16485b" stroke="#16485b" stroke-width="0.6"/>
+<polygon points="928.897,365.103 996.000,298.000 996.000,432.205" fill="#16485b" stroke="#16485b" stroke-width="0.6"/>
+<polygon points="996.000,432.205 1063.103,365.103 1090.897,392.897 1023.795,460.000" fill="#97c9bd" stroke="#97c9bd" stroke-width="0.6"/>
+<polygon points="996.000,432.205 996.000,298.000 1063.103,365.103" fill="#16485b" stroke="#16485b" stroke-width="0.6"/>
+<polygon points="1023.795,460.000 1090.897,392.897 1158.000,460.000" fill="#34877e" stroke="#34877e" stroke-width="0.6"/>
+<polygon points="834.000,136.000 968.205,136.000 901.103,203.103" fill="#34877e" stroke="#34877e" stroke-width="0.6"/>
+<polygon points="901.103,203.103 968.205,136.000 996.000,163.795 928.897,230.897" fill="#97c9bd" stroke="#97c9bd" stroke-width="0.6"/>
+<polygon points="928.897,230.897 996.000,163.795 996.000,298.000" fill="#16485b" stroke="#16485b" stroke-width="0.6"/>
+<polygon points="996.000,298.000 1063.103,230.897 1130.205,298.000" fill="#16485b" stroke="#16485b" stroke-width="0.6"/>
+<polygon points="996.000,298.000 1130.205,298.000 1063.103,365.103" fill="#16485b" stroke="#16485b" stroke-width="0.6"/>
+<polygon points="996.000,298.000 996.000,163.795 1063.103,230.897" fill="#16485b" stroke="#16485b" stroke-width="0.6"/>
+<polygon points="1063.103,365.103 1130.205,298.000 1158.000,325.795 1090.897,392.897" fill="#97c9bd" stroke="#97c9bd" stroke-width="0.6"/>
+<polygon points="1090.897,392.897 1158.000,325.795 1158.000,460.000" fill="#34877e" stroke="#34877e" stroke-width="0.6"/>
+<polygon points="968.205,136.000 1023.795,136.000 996.000,163.795" fill="#e2eeeb" stroke="#e2eeeb" stroke-width="0.6"/>
+<polygon points="996.000,163.795 1023.795,136.000 1090.897,203.103 1063.103,230.897" fill="#97c9bd" stroke="#97c9bd" stroke-width="0.6"/>
+<polygon points="1063.103,230.897 1090.897,203.103 1158.000,270.205 1130.205,298.000" fill="#97c9bd" stroke="#97c9bd" stroke-width="0.6"/>
+<polygon points="1130.205,298.000 1158.000,270.205 1158.000,325.795" fill="#e2eeeb" stroke="#e2eeeb" stroke-width="0.6"/>
+<polygon points="1023.795,136.000 1158.000,136.000 1090.897,203.103" fill="#34877e" stroke="#34877e" stroke-width="0.6"/>
+<polygon points="1090.897,203.103 1158.000,136.000 1158.000,270.205" fill="#34877e" stroke="#34877e" stroke-width="0.6"/>
+<path d="M834.000 136.000L1158.000 136.000" fill="none" stroke="#172d3d" stroke-width="1.7"/>
+<path d="M1158.000 136.000L1158.000 460.000" fill="none" stroke="#172d3d" stroke-width="1.7"/>
+<path d="M1158.000 460.000L834.000 460.000" fill="none" stroke="#172d3d" stroke-width="1.7"/>
+<path d="M834.000 460.000L834.000 136.000" fill="none" stroke="#172d3d" stroke-width="1.7"/>
+<circle cx="42.000" cy="136.000" r="5.6" fill="#DC7935" stroke="white" stroke-width="1.4"/>
+<circle cx="465.795" cy="298.000" r="5.6" fill="#DC7935" stroke="white" stroke-width="1.4"/>
+<text x="58.0" y="160.0" fill="#DC7935" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle" font-size="16">A</text>
+<text x="449.7948057911172" y="304.0" fill="#DC7935" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle" font-size="16">A</text>
+<circle cx="366.000" cy="136.000" r="5.6" fill="#B54883" stroke="white" stroke-width="1.4"/>
+<circle cx="600.000" cy="163.795" r="5.6" fill="#B54883" stroke="white" stroke-width="1.4"/>
+<text x="350.0" y="160.0" fill="#B54883" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle" font-size="16">B</text>
+<text x="600.0" y="153.79480579111717" fill="#B54883" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle" font-size="16">B</text>
+<circle cx="366.000" cy="460.000" r="5.6" fill="#5673d1" stroke="white" stroke-width="1.4"/>
+<circle cx="734.205" cy="298.000" r="5.6" fill="#5673d1" stroke="white" stroke-width="1.4"/>
+<text x="350.0" y="451.0" fill="#5673d1" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle" font-size="16">C</text>
+<text x="750.2051942088829" y="304.0" fill="#5673d1" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle" font-size="16">C</text>
+<circle cx="42.000" cy="460.000" r="5.6" fill="#9c741b" stroke="white" stroke-width="1.4"/>
+<circle cx="600.000" cy="432.205" r="5.6" fill="#9c741b" stroke="white" stroke-width="1.4"/>
+<text x="58.0" y="451.0" fill="#9c741b" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle" font-size="16">D</text>
+<text x="600.0" y="453.2051942088828" fill="#9c741b" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle" font-size="16">D</text>
+<text x="879.36" y="186.36" fill="#fff" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle" font-size="16">4</text>
+<text x="910.14" y="239.82" fill="#123544" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle" font-size="16">3</text>
+<text x="947.4" y="286.8" fill="#fff" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle" font-size="16">5</text>
+<text x="996.0" y="154.284" fill="#123544" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" text-anchor="middle" font-size="16">2</text>
+<path d="M42.000 502.000L75.000 502.000" fill="none" stroke="#dc3e40" stroke-width="3"/>
+<text x="83" y="508" fill="#dc3e40" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="start" font-size="18">山折 M</text>
+<path d="M188.000 502.000L221.000 502.000" fill="none" stroke="#2162c0" stroke-width="3"/>
+<text x="229" y="508" fill="#2162c0" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="600" text-anchor="start" font-size="18">谷折 V</text>
+<text x="438" y="508" fill="#172d3d" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="400" text-anchor="start" font-size="17">同一字母对应同一原纸角</text>
+<text x="834" y="508" fill="#172d3d" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="400" text-anchor="start" font-size="17">最厚 5 层   /   平均 4 层</text>
+</svg>

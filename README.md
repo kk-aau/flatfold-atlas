@@ -18,6 +18,7 @@
 | 想先画出成品，再反推纸从哪里来、折线落在哪里 | [神谷的成品优先思路](methods/finished-form.md) · [五裂红叶与双色横画](references/finished-form-examples.md) |
 | 看得懂成品，却不知道斜折从哪里来 | [读参考图](methods/read-crease-pattern.md) · [七段转向](methods/seven-crease-junction.md) |
 | 想折汉字、数字或符号，一个色块要靠多片纸拼出 | [目标色区](methods/target-mask.md) · [纸边与折返](methods/boundary-route.md) |
+| 原纸上的斜正方形怎样收成正向图案 | [十二线基本型](methods/diamond-core.md) · [系列图解的分支定位](references/series-base.md) |
 | 汉字的四个角怎样引纸，怎样在不改字的前提下减轻卷包 | [方心分支](methods/square-core.md) · [夹层与嵌套](methods/fold-enclosure.md) · [「王」的改折实算](references/hanzi-square.md) |
 | 斜笔总有一小块颜色不对，换层序能解决吗 | [固定分区的错色下界](methods/color-bound.md) · [从定位分出几种折法](references/series-base.md) |
 | 两块面都摆好了，藏在背后的纸该怎么接 | [面配置和反射路径](methods/face-layout.md) · [同一张 CP 的两种顶色](references/strip-order.md) |
@@ -46,6 +47,7 @@
 | 已给外框与四边留白，怎样反求折线 | `python -B scripts/finished_form.py --frame 7 5 1 1 2 2` | 展开得到 9×9 方纸，先折上下，再整叠翻左右 |
 | 两端的落点都对，纸面也对吗 | `python -B scripts/face_layout.py` | 单折可以对准两端，但会翻面 |
 | 同样山谷能否显出两种顶色 | `python -B scripts/strip_order.py MMV` | 从上往下有 ADCB、DCAB 两解 |
+| 斜方心 12 格，原纸 24 格，四角折到哪里 | `python -B scripts/folding.py diamond_core --example` | 左上纸角落到 (1.0294, 6)，另外三个纸角的落点依次旋转 90°，基本型最厚 5 层 |
 | 只改层序最多能修多少错色 | `python -B scripts/folding.py color_bound --example` | 现有错色 2，限定后下界 5/4，最多再减 3/4 |
 | 三道连续山折各夹了几层纸 | `python -B scripts/folding.py fold_enclosure --example` | 三道山折依次夹 3、0、5 层。内外折口嵌套，最多夹 5 层 |
 | 12 格方纸上的四个方扭怎样避免超框 | `python -B scripts/twist_junction.py 9/8 9/16` | 居中后边长 15/2，覆盖 225/4 格²。加 `--cp` 可输出折痕 |

@@ -59,6 +59,7 @@ for width in ("3/2", 1):
 | 输入和目标 | 方法、命令名 | 能证明到哪里 |
 |---|---|---|
 | 段长和山谷 | [不等宽纸带](../methods/strip-crimp.md) `strip_crimp` | 一维能否全折，按从 1 开始的原折点返回步骤 |
+| 成品方形边长、方纸边长或半对角线 | [十二线斜方心](../methods/diamond-core.md) `diamond_core` | 输出折线、四角定位规则和厚区。只适用于指定基本型 |
 | 投影分区的面积、原稿在区内的墨面积，可附实测顶色 | [错色下界](../methods/color-bound.md) `color_bound` | 判别哪些错色必须改动几何。比色线虚切的同一面不可独立换色 |
 | 折后同侧开段的折翼与层序，可附原纸截线 | [折口与卷包](../methods/fold-enclosure.md) `fold_enclosure` | 查穿插、夹层和嵌套，单列原纸同向折。没有层序时不能据 CP 猜数 |
 | 内点扇角，可附完整山谷串 | [单点全折](../methods/vertex-fold.md) `vertex_fold` | 给一组山谷或指出指定串冲突 |
@@ -84,4 +85,4 @@ for width in ("3/2", 1):
 - `locally_valid` 与整纸可平折分开报告。检查顶层颜色时继续按[材料与层序复核](../methods/flat-verification.md)逐区确认。
 - 设计时先保留原构造。改变河宽、允许某条线留平、把共边改成点铰或允许剪切都会改变题设，需要明确记录。
 
-本组方法沿用 [MIT 6.849，2010 秋](https://courses.csail.mit.edu/6.849/fall10/lectures/)的部分模型。方法卡分别说明课件页码、本库推导、算例与测试。`fold_enclosure` 和 `color_bound` 来自本库的双色平折试算，讲次仅关联纸带与整纸平折主题。相应脚本是独立实现，未收录原课件。
+本组方法沿用 [MIT 6.849，2010 秋](https://courses.csail.mit.edu/6.849/fall10/lectures/)的部分模型。方法卡分别说明课件页码、本库推导、算例与测试。`fold_enclosure`、`diamond_core` 和 `color_bound` 来自本库的双色平折试算，讲次仅关联纸带与整纸平折主题。相应脚本是独立实现，未收录原课件。

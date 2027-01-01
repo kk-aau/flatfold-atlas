@@ -38,6 +38,7 @@ description: 折纸设计与几何折叠。用于从成品反推折痕、分析�
 | 从纸尖、分叉或 ExplOri 结果选基形 | [按分支选相近基形](methods/branch-retrieval.md)，再[重配山谷与验层序](methods/branch-order.md)。先列出树未表达的孔洞、宽度和顶层颜色 |
 | 给定文字、数字或色块图 | 先定[目标色区与斜笔](methods/target-mask.md)是否允许拼面，再用[面配置](methods/face-layout.md)反推连接与遮挡。回路须对准位置和朝向 |
 | 斜笔有错色，只换层序能否修好 | 先算[固定分区的错色下界](methods/color-bound.md)。下界为正时先改折面边界，下界为零时继续验层序。用 `color_bound` 查具体分区 |
+| 方心斜放 45°，想把纸角送到成品中线 | 按[斜方心十二线](methods/diamond-core.md)用 `diamond_core` 算留边、落点与层厚，再另配局部翻片。方心边长与对角线分开记 |
 | 汉字方心留平，想从偏旁、遮挡或方扭起步 | 从笔画倒推[方心四角分支](methods/square-core.md)。各角可分别换向，同纸接合后重验。看[「王」的分支与改折对照](references/hanzi-square.md) |
 | 多个图案或笔画共用前几步 | 沿[系列图解](references/series-base.md)找到最后一个共同定位，分别核对可取的纸层和压盖顺序 |
 | 纸边似乎不够或要让 EU 大于 1 | 先按[两种图底](methods/boundary-route.md)区分必要边长、闭路和试走路线。再试[折棱捷径](methods/edge-shortcut.md)，检查隐藏纸边、顶层和厚度。详查原书图 5.2 时看[四瓣复算](references/eu-petals.md) |
