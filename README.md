@@ -66,6 +66,20 @@
 
 三组数据对应折纸工坊 0.13.53-tauri.135 的静态平折复核，详见[验证入口与局限](references/workbench.md)。早一版的 20 等分为 14 层。新布局降到 12 层，同峰时 20 等分平均更薄。实际纸厚、折叠步骤和实纸手感需要另验。
 
+## 发现新版
+
+第一次使用技能时，助手调用[更新脚本](scripts/update_skill.py)。默认每 24 小时至多成功检查一次，发现新版时提醒。可直接说“把折形谱改成自动更新”“关闭版本检查”或“现在检查折形谱”。没有后台常驻进程。ZIP 安装支持提醒，独立的官方 Git 克隆支持快进升级。
+
+| 在技能目录里执行 | 作用 |
+|---|---|
+| `python -B scripts/update_skill.py --check` | 立即检查，保留当前安装 |
+| `python -B scripts/update_skill.py --apply` | 仅这一次尝试升级 |
+| `python -B scripts/update_skill.py --set-mode auto` | 以后使用时检查并尝试升级 |
+| `python -B scripts/update_skill.py --set-mode notify` | 恢复默认的新版提醒 |
+| `python -B scripts/update_skill.py --set-mode off` | 关闭使用时检查 |
+
+升级前会核对来源、分支与本地改动。详见[更新与故障处理](references/updates.md)。
+
 ## 在一个项目里使用
 
 使用本版时将完整的 `origami-design` 文件夹放入目标项目的 `.agents/skills/`，确认 `.agents/skills/origami-design/SKILL.md` 存在。若是就地更新旧版，先核实旧目录指向，保留已有修改。不要在同一项目并列安装两份内容相同的技能。
