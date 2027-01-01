@@ -18,6 +18,8 @@
 | 想先画出成品，再反推纸从哪里来、折线落在哪里 | [神谷的成品优先思路](methods/finished-form.md) · [五裂红叶与双色横画](references/finished-form-examples.md) |
 | 看得懂成品，却不知道斜折从哪里来 | [读参考图](methods/read-crease-pattern.md) · [七段转向](methods/seven-crease-junction.md) |
 | 想折汉字、数字或符号，一个色块要靠多片纸拼出 | [目标色区](methods/target-mask.md) · [纸边与折返](methods/boundary-route.md) |
+| 汉字的四个角怎样引纸，怎样在不改字的前提下减轻卷包 | [方心分支](methods/square-core.md) · [夹层与嵌套](methods/fold-enclosure.md) · [「王」的改折实算](references/hanzi-square.md) |
+| 斜笔总有一小块颜色不对，换层序能解决吗 | [固定分区的错色下界](methods/color-bound.md) · [从定位分出几种折法](references/series-base.md) |
 | 两块面都摆好了，藏在背后的纸该怎么接 | [面配置和反射路径](methods/face-layout.md) · [同一张 CP 的两种顶色](references/strip-order.md) |
 | 要拼接镶嵌纹样，或想把两个扭心藏到背面 | [异形接缝](methods/module-interface.md) · [方扭和褶宽](methods/twist-junction.md) · [三角孔检查](methods/boundary-distance.md) |
 | 有多少双色分界真的露出了原纸边 | [逐段查材料来源](methods/edge-usage.md) · [棋盘和数字](references/edge-usage-examples.md) |
@@ -44,6 +46,8 @@
 | 已给外框与四边留白，怎样反求折线 | `python -B scripts/finished_form.py --frame 7 5 1 1 2 2` | 展开得到 9×9 方纸，先折上下，再整叠翻左右 |
 | 两端的落点都对，纸面也对吗 | `python -B scripts/face_layout.py` | 单折可以对准两端，但会翻面 |
 | 同样山谷能否显出两种顶色 | `python -B scripts/strip_order.py MMV` | 从上往下有 ADCB、DCAB 两解 |
+| 只改层序最多能修多少错色 | `python -B scripts/folding.py color_bound --example` | 现有错色 2，限定后下界 5/4，最多再减 3/4 |
+| 三道连续山折各夹了几层纸 | `python -B scripts/folding.py fold_enclosure --example` | 三道山折依次夹 3、0、5 层。内外折口嵌套，最多夹 5 层 |
 | 12 格方纸上的四个方扭怎样避免超框 | `python -B scripts/twist_junction.py 9/8 9/16` | 居中后边长 15/2，覆盖 225/4 格²。加 `--cp` 可输出折痕 |
 | 正方外框和扭心露出能否同时满足 | `python -B scripts/twist_order.py 23/20 23/40 --stacks` | 正面 6、18，背面 8、16。每心完整显出 529/200 格² |
 | 三角孔的三边都从 12 缩到 8 就够吗 | `python -B scripts/boundary_distance.py` | 一例有 1 对点的距离平方从 39 增至 43，须重排 |
@@ -65,6 +69,12 @@
 ## 在一个项目里使用
 
 使用本版时将完整的 `origami-design` 文件夹放入目标项目的 `.agents/skills/`，确认 `.agents/skills/origami-design/SKILL.md` 存在。若是就地更新旧版，先核实旧目录指向，保留已有修改。不要在同一项目并列安装两份内容相同的技能。
+
+首次使用可从项目根目录执行下列命令。已有同一仓库的本地副本时，先用 `git status` 查看改动，干净的工作树可在技能目录用 `git pull --ff-only` 更新。
+
+```sh
+git clone https://github.com/kk-aau/flatfold-atlas.git .agents/skills/origami-design
+```
 
 原仓库名 `flatfold-atlas` 保留。技能标识由 `flat-origami-design` 变更为 `origami-design`，原有方法文件名、算例和调用脚本继续使用。发现机制见 [Codex 技能文档](https://developers.openai.com/codex/skills/)。
 

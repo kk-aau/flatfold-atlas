@@ -6,6 +6,7 @@
 |---|---|---|
 | 四位数字 | `docs/四位数字折纸.md`、`src/app/numberOrigami.ts`、`src/app/numberOrigamiDivisions.ts` | 数字字色面朝上，原点在左上，横向 15 × 5。先看输入实际可选等分。当前发布候选的 20 层上限只用于这类数字结果 |
 | 汉字、笔画、局部斜线 | `docs/汉字网格.md`、`src/app/hanziGrid.ts` | 字形总表与当前文稿相互独立，网格编辑不会自动重算 CP。反推折纸还要单独求材料和层序 |
+| 汉字方心分支、纸边够用与否、卷包和厚区 | `docs/汉字CP协作规范.md`、`tools/hanzi-grid/cp-kit/check.py` | 先按原位轮廓和层序核对单纸。只查截面可用[独立例](../methods/fold-enclosure.md)，比较整张纸需完整的分区和层序 |
 | 翻片、棋盘、外圈收纸 | `docs/向心翻色板.md`、`src/app/pixelBoard.ts` | 现有向心翻色板是白面朝上打线，背色显像素，原纸和投影各以自身中心为原点。不能照搬数字工具的朝向、格数或限厚 |
 | 已有 CP 或设计重开 | `src/app/numberOrigamiPaper.ts`、`src/app/numberOrigamiAnalysis.ts`、`src/core/formats.ts` | 裸 CP 不能唯一指定层序。数字工程用 `.zhezhi.json`，翻色板用 `.oripixel.json`。保留原件，用副本追踪起始面与正反面 |
 
@@ -30,6 +31,12 @@ node --import tsx --test tests/app/pixelBoard.test.ts
 ```
 
 数字复核脚本省略数字会遍历全库，输出是核验数据，不能替代导出工程。需要生成实际文件时，沿用现有生成器和导出入口。保存后读回，核对原坐标、山谷、指定层序和观看方向。测试返回非零退出码要查看错误原因，不能把未完成的结果报告为通过。
+
+## 汉字整纸复核
+
+有任务原稿、原坐标 CP 和层序映射时，在工坊根目录执行 `python -B tools/hanzi-grid/cp-kit/check.py task.json 方案目录 --details`。按 `tools/hanzi-grid/cp-kit/返回格式.md` 准备数据。该外部工具验完整模型需要 Shapely 2.x。读 `branches` 定位方心各角首段，读 `sides` 与 `intervals` 查材料争用，读 `foldLoad` 看折口两翼层位、近距同向折数和厚区。只在同稿、相同部件范围与位置类别内比较。
+
+仅对已经核验的映射重算统计，可运行 `python -B tools/hanzi-grid/cp-kit/fold_load.py map.json --units-per-grid 10 --details`。10 表示每原格 10 个文件单位，按实际比例修改。把同一投影开段同侧的每对折翼及该侧栈抽出，贯穿面来自两侧共同出现且实际贯穿该段的材料面，终止边须映回原纸边核实。按此可用技能的 `fold_enclosure` 另核局部。[王字对照](hanzi-square.md)只带匿名局部输入，完整工程另存。
 
 ## 22.5° 与同接口对照
 
